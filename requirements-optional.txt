@@ -1,0 +1,20 @@
+# Optional extras for ai-swarm — install on top of requirements.txt:
+#   pip install -r requirements-optional.txt
+# Everything here degrades gracefully when absent: the pipeline detects
+# missing packages at runtime and skips the corresponding feature.
+
+# --- Phase 7: RAG knowledge base ---
+chromadb>=0.5.0                  # vector store (rag.py); embeddings come from Ollama
+langchain-text-splitters>=0.3.0  # code-aware chunking (stdlib fallback exists)
+
+# --- Phase 4: security_agent scanners ---
+bandit>=1.7.0                    # static analysis of generated src/
+safety>=3.0.0                    # dependency CVE check of generated requirements.txt
+
+# --- Phase 6: alternative model providers (pick what you use) ---
+langchain-openai>=0.2.0          # openai/* and together/* specs
+langchain-groq>=0.2.0            # groq/* specs
+langchain-ollama>=0.2.0          # ollama/* specs (local models)
+langchain-google-genai>=2.0.0    # gemini/* specs
+langchain-aws>=0.2.0             # bedrock/* specs
+langchain-anthropic>=0.3.0       # anthropic/* specs (direct API)

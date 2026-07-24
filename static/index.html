@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Software Factory</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header id="topbar">
+    <canvas id="logo" width="96" height="96" title="AI Software Factory"></canvas>
+    <div id="title-block">
+      <h1>AI Software Factory</h1>
+      <div id="subtitle">multi-agent build pipeline // live swarm view</div>
+    </div>
+    <div id="providers" title="provider health"></div>
+  </header>
+
+  <nav id="tabs">
+    <button class="tab-btn active" data-tab="factory">FACTORY</button>
+    <button class="tab-btn" data-tab="projects">PROJECTS</button>
+    <button class="tab-btn" data-tab="knowledge">KNOWLEDGE</button>
+  </nav>
+
+  <main>
+
+    <!-- ============================= FACTORY ============================= -->
+    <section id="tab-factory" class="tab active">
+
+      <div id="factory-grid">
+        <aside id="control-panel" class="panel">
+          <div class="panel-title">CONTROL PANEL</div>
+          <form id="build-form">
+            <label for="requirement">REQUIREMENT</label>
+            <textarea id="requirement" rows="4"
+              placeholder="Build a REST API for inventory management with JWT auth"></textarea>
+
+            <label for="repo-path">REPO PATH / URL <span class="dim">(optional)</span></label>
+            <input id="repo-path" type="text" placeholder="https://github.com/owner/repo">
+
+            <div id="specialists-box">
+              <label>SPECIALISTS</label>
+              <div id="specialists"></div>
+            </div>
+
+            <div id="spec-cache-box" class="hidden">
+              <label class="check-line">
+                <input type="checkbox" id="use-spec-cache" checked>
+                <span>USE SPEC CACHE</span>
+              </label>
+            </div>
+
+            <div id="api-key-box" class="hidden">
+              <label for="api-key">API KEY</label>
+              <input id="api-key" type="password" placeholder="X-API-Key" autocomplete="off">
+            </div>
+
+            <details id="advanced">
+              <summary>ADVANCED: MODEL OVERRIDES</summary>
+              <div id="model-overrides"></div>
+            </details>
+
+            <button id="build-btn" type="submit">&#9654; BUILD</button>
+          </form>
+        </aside>
+
+        <div id="floor-column">
+          <div id="status-banner" class="hidden"></div>
+
+          <div id="floor-wrap" class="panel">
+            <div class="panel-title">FACTORY FLOOR</div>
+            <div id="floor-scroll">
+              <div id="floor"></div>
+              <div id="arrow-spec" class="return-arrow hidden">&#8617; REJECTED</div>
+              <div id="arrow-code" class="return-arrow hidden">&#8617; REJECTED</div>
+            </div>
+          </div>
+
+          <div id="bottom-row">
+            <div id="terminal" class="panel">
+              <div class="panel-title">TERMINAL <span id="scroll-state" class="dim"></span></div>
+              <div id="log"></div>
+            </div>
+            <div id="ticker" class="panel">
+              <div class="panel-title">COST TICKER</div>
+              <div id="cost-odometer">$0.0000</div>
+              <div class="tok-line">IN&nbsp;&nbsp;<span id="tok-in">0</span> tok</div>
+              <div class="tok-line">OUT <span id="tok-out">0</span> tok</div>
+              <div id="job-meta" class="dim"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= PROJECTS ============================ -->
+    <section id="tab-projects" class="tab">
+      <div id="projects-grid">
+        <div class="panel" id="projects-list-panel">
+          <div class="panel-title">PAST RUNS</div>
+          <input id="project-search" type="text" placeholder="search projects...">
+          <div id="projects-list"><div class="dim">loading...</div></div>
+        </div>
+        <div class="panel" id="file-viewer-panel">
+          <div class="panel-title" id="file-viewer-title">FILE VIEWER</div>
+          <pre id="file-viewer"><span class="dim">select a project, then a file</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ KNOWLEDGE ============================ -->
+    <section id="tab-knowledge" class="tab">
+      <div id="knowledge-grid">
+        <div class="panel" id="knowledge-ingest-panel">
+          <div class="panel-title">KNOWLEDGE INGEST</div>
+          <div id="knowledge-body"><div class="dim">loading...</div></div>
+        </div>
+        <div class="panel" id="knowledge-stats-panel">
+          <div class="panel-title">NAMESPACES</div>
+          <div id="knowledge-stats"><div class="dim">-</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toasts"></div>
+
+  <script src="/static/avatars.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

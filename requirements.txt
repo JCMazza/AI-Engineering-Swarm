@@ -1,0 +1,25 @@
+# Runtime + test dependencies for ai-swarm (AI Software Factory).
+# No packaging setup; install with: pip install -r requirements.txt
+# Lower bounds only — run `pip freeze > requirements.lock` after install to pin exactly.
+# Optional providers / RAG extras live in requirements-optional.txt.
+
+# --- Orchestration & models ---
+langgraph>=0.2.0
+langchain-core>=0.3.0
+langchain-google-vertexai>=2.0.0
+anthropic>=0.40.0        # required by ChatAnthropicVertex at construction time
+
+# --- Configuration ---
+pyyaml>=6.0
+
+# --- Web UI ---
+fastapi>=0.110.0
+uvicorn>=0.29.0
+pydantic>=2.0.0          # v2 required (server.py uses BaseModel v2 style)
+
+# --- GitHub integration + Ollama embeddings ---
+requests>=2.31.0
+
+# --- Test suite (tests/test_project.py) ---
+pytest>=8.0.0
+httpx>=0.27.0            # required by fastapi.testclient.TestClient

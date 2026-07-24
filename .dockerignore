@@ -1,0 +1,18 @@
+# Keep the build context minimal — runtime state, caches, docs, and local env.
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+projects/
+jobs.db
+.spec_cache/
+.chroma/
+config.yaml
+.env
+.claude/
+docs/
+benchmarks/
+tests/
+*.md

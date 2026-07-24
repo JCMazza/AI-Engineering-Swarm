@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check static/avatars.js)",
+      "Bash(node --check static/app.js)",
+      "Bash(./.venv/Scripts/python.exe \"C:\\\\tmp\\\\test_getfile.py\")",
+      "Bash(./.venv/Scripts/python -c ' *)",
+      "Bash(./.venv/Scripts/python -m pytest tests/test_project.py::TestCodeAuditor -q)",
+      "Bash(./.venv/Scripts/python -m pytest tests/ -q -x -k \"TestCodeAuditor\")",
+      "Bash(./.venv/Scripts/python -c \"import langgraph; print\\(getattr\\(langgraph, '__version__', 'n/a'\\)\\)\")",
+      "Bash(curl -s -o /dev/null -m 3 -w \"%{http_code}\" http://127.0.0.1:8123/)",
+      "Bash(.venv/Scripts/python -m pytest tests/ -q -k \"Server\")",
+      "Bash(rm -f \"C:\\\\tmp\\\\test_relpath.py\" \"C:\\\\tmp\\\\test_save.py\" \"C:\\\\tmp\\\\test_getfile.py\"; rm -rf /tmp/gittest; echo done)",
+      "Bash(./.venv/Scripts/python -m pytest tests/ -q)",
+      "Bash(./.venv/Scripts/python -m pytest tests/test_project.py -q)",
+      "Bash(node --check \"c:/Users/jchri/Documents/ai agents/static/app.js\")"
+    ],
+    "additionalDirectories": [
+      "\\tmp"
+    ]
+  }
+}

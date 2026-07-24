@@ -1,0 +1,108 @@
+# ai-swarm configuration — copy to config.yaml and edit (or point AI_SWARM_CONFIG
+# at another path). Every key is optional; anything omitted falls back to the
+# built-in defaults in config.py, and environment variables override both
+# (precedence: defaults < config.yaml < env vars).
+
+providers:
+  vertex:
+    project: my-gcp-project          # env: VERTEX_PROJECT
+    location: global                 # env: VERTEX_LOCATION
+    opus_model: claude-opus-4-8      # env: VERTEX_OPUS_MODEL
+    sonnet_model: claude-sonnet-4-6  # env: VERTEX_SONNET_MODEL
+    haiku_model: claude-haiku-4-5    # env: VERTEX_HAIKU_MODEL
+  ollama:
+    base_url: http://localhost:11434 # env: OLLAMA_BASE_URL
+  # API-key providers read their key from the environment:
+  #   openai → OPENAI_API_KEY, groq → GROQ_API_KEY, together → TOGETHER_API_KEY,
+  #   anthropic → ANTHROPIC_API_KEY. gemini/bedrock use GCP/AWS default credentials.
+
+# Per-agent model assignment as "provider/model". null (or omitted) = role default:
+# architects (spec_writer, spec_auditor) → vertex opus; docs_agent → vertex haiku;
+# everything else → vertex sonnet.
+agents:
+  spec_writer: null
+  spec_auditor: null
+  qa_engineer: null
+  coder: null                        # e.g. ollama/codestral for free local coding
+  code_auditor: null
+  devops_agent: null
+  docs_agent: null
+
+# Per-agent output caps (RFC-001 OPT-4). Omit an agent to leave it unlimited.
+max_tokens:
+  spec_writer: 3000
+  spec_auditor: 1500
+  qa_engineer: 4000
+  coder: 4000
+  code_auditor: 1000
+  devops_agent: 3000
+  docs_agent: 2500
+
+pipeline:
+  max_iterations: 5                  # coder ↔ code_auditor loop cap
+  test_timeout_s: 120                # pytest timeout inside generated projects
+  # Specialists run in this order after code approval. Set to [] to disable.
+  specialists: [security_agent, devops_agent, docs_agent]
+
+retry:                               # transient-error backoff (429/503/timeouts)
+  attempts: 4
+  base_delay_s: 1.0
+  multiplier: 2.0
+  max_delay_s: 30.0
+
+cost:
+  # USD per 1M tokens [input, output]; matched by longest substring of the
+  # model name. Add entries for any non-default models you use.
+  prices:
+    claude-opus-4-8: [5.0, 25.0]
+    claude-sonnet-4-6: [3.0, 15.0]
+    claude-haiku-4-5: [1.0, 5.0]
+  cache_read_multiplier: 0.1         # cached input tokens billed at 10%
+  prompt_caching: true               # RFC-001 OPT-1 (cache_control on system msgs)
+  max_cost_per_run: null             # USD; emits a warning event when exceeded
+                                     # env: MAX_COST_PER_RUN
+
+spec_cache:                          # RFC-001 OPT-5 — reuse approved specs
+  enabled: true                      # env: AI_SWARM_SPEC_CACHE
+  dir: .spec_cache
+
+security:
+  block_on_severities: [HIGH]        # bandit severities that block PR publishing
+  scan_timeout_s: 120
+
+rag:                                 # Phase 7 — needs requirements-optional.txt
+  enabled: true                      # env: AI_SWARM_RAG
+  persist_dir: .chroma
+  embedding: ollama/nomic-embed-text # ollama pull nomic-embed-text
+  chunk:
+    code_size: 1000
+    code_overlap: 100
+    prose_size: 1600
+    prose_overlap: 200
+  budgets:                           # chunks retrieved per agent per namespace
+    spec_writer:  {global: 5, past_projects: 3}
+    spec_auditor: {past_projects: 3}
+    qa_engineer:  {global: 4, past_projects: 2}
+    coder:        {global: 6, past_projects: 4}
+    code_auditor: {global: 2}
+
+server:
+  db_path: jobs.db                   # env: AI_SWARM_DB_PATH
+  max_concurrent_jobs: 2             # env: AI_SWARM_MAX_CONCURRENCY
+  api_key: null                      # env: AI_SWARM_API_KEY (enables auth)
+  poll_interval_s: 0.5               # SSE change-detection interval
+
+github:
+  base_branch: main                  # env: GITHUB_BASE_BRANCH
+  # GITHUB_TOKEN + GITHUB_REPO stay env-only — never put secrets in this file.
+
+ui:
+  model_suggestions:                 # shown in the web UI model dropdowns
+    - vertex/claude-opus-4-8
+    - vertex/claude-sonnet-4-6
+    - vertex/claude-haiku-4-5
+    - ollama/codestral
+    - ollama/qwen2.5-coder:7b
+    - groq/llama-3.3-70b-versatile
+    - openai/gpt-4o
+    - openai/gpt-4o-mini
